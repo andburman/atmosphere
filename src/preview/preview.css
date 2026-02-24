@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #1A1A2E;
+  --panel: #16162A;
+  --surface: #252542;
+  --surface-hover: #2D2D50;
+  --border: #33335A;
+  --text: #E8E8F0;
+  --text-secondary: #9898B0;
+  --text-muted: #6868A0;
+  --accent: #7C6AFF;
+  --accent-light: rgba(124,106,255,0.15);
+  --success: #69DB7C;
+  --warning: #FFD43B;
+  --danger: #FF6B6B;
+  --card-bg: #1E1E3A;
+  --input-bg: #16162A;
+  --font-sketch: 'Architects Daughter', cursive;
+  --font-clean: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #0E0E1A;
+  color: var(--text);
+  font-family: var(--font-clean);
+}
+
+/* ── App Layout ─────────────────────────────── */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#toolbar h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#toolbar-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.toolbar-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: var(--font-clean);
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toolbar-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.toolbar-btn--active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.toolbar-btn--active:hover {
+  background: var(--accent);
+  color: white;
+}
+
+#workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Editor Panel ───────────────────────────── */
+
+#editor-panel {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#editor-header {
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+#source-input {
+  flex: 1;
+  padding: 12px;
+  background: #0E0E1A;
+  color: var(--text);
+  border: none;
+  resize: none;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  tab-size: 2;
+  outline: none;
+}
+
+#source-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Preview Panel ──────────────────────────── */
+
+#preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#preview-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+#page-tabs {
+  display: flex;
+  gap: 0;
+}
+
+#preview-container {
+  flex: 1;
+  overflow: auto;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+#preview-content {
+  /* Preview rendered content appears here */
+}
+
+#error-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 26, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+#error-overlay[hidden] {
+  display: none;
+}
+
+#error-message {
+  font-family: 'Menlo', monospace;
+  font-size: 13px;
+  color: var(--danger);
+  background: var(--card-bg);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  padding: 16px 20px;
+  max-width: 600px;
+  white-space: pre-wrap;
+}
+
+/* ── Drag-drop overlay ──────────────────────── */
+
+#app.drag-over #editor-panel {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}

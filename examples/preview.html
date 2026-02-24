@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atmosphere DSL Preview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #1A1A2E;
+    --panel: #16162A;
+    --surface: #252542;
+    --surface-hover: #2D2D50;
+    --border: #33335A;
+    --text: #E8E8F0;
+    --text-secondary: #9898B0;
+    --text-muted: #6868A0;
+    --accent: #7C6AFF;
+    --accent-light: rgba(124,106,255,0.15);
+    --success: #69DB7C;
+    --warning: #FFD43B;
+    --danger: #FF6B6B;
+    --card-bg: #1E1E3A;
+    --input-bg: #16162A;
+    --font-sketch: 'Architects Daughter', cursive;
+    --font-clean: 'Inter', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0E0E1A;
+    color: var(--text);
+    font-family: var(--font-sketch);
+    padding: 40px;
+  }
+
+  h1.page-title {
+    font-family: var(--font-clean);
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .examples {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .example-label {
+    font-family: var(--font-clean);
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .example-desc {
+    font-family: var(--font-clean);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  /* Device frames */
+  .frame-phone {
+    width: 390px;
+    height: 844px;
+    border: 2px solid var(--border);
+    border-radius: 40px;
+    background: var(--bg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .frame-phone::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 24px;
+    background: #0E0E1A;
+    border-radius: 12px;
+    z-index: 10;
+  }
+  .frame-phone .content { padding-top: 40px; height: 100%; overflow-y: auto; }
+
+  .frame-browser {
+    width: 1100px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .frame-browser::before {
+    content: '';
+    display: block;
+    height: 36px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    background-image: radial-gradient(circle, #FF5F56 5px, transparent 5px),
+                      radial-gradient(circle, #FFBD2E 5px, transparent 5px),
+                      radial-gradient(circle, #27C93F 5px, transparent 5px);
+    background-size: 12px 12px, 12px 12px, 12px 12px;
+    background-position: 14px center, 32px center, 50px center;
+    background-repeat: no-repeat;
+  }
+
+  /* Components */
+  .stack { display: flex; flex-direction: column; }
+  .row { display: flex; flex-direction: row; align-items: center; }
+  .center { display: flex; justify-content: center; align-items: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .fill { flex: 1; }
+  .gap-2 { gap: 2px; }
+  .gap-4 { gap: 4px; }
+  .gap-8 { gap: 8px; }
+  .gap-12 { gap: 12px; }
+  .gap-16 { gap: 16px; }
+  .gap-20 { gap: 20px; }
+  .gap-24 { gap: 24px; }
+  .gap-32 { gap: 32px; }
+  .p-12 { padding: 12px; }
+  .p-16 { padding: 16px; }
+  .p-20 { padding: 20px; }
+  .p-24 { padding: 24px; }
+  .p-32 { padding: 32px; }
+  .p-40 { padding: 40px; }
+  .align-center { align-items: center; }
+  .align-end { justify-content: flex-end; }
+  .text-center { text-align: center; }
+
+  h1 { font-size: 28px; font-weight: 700; }
+  h2 { font-size: 22px; font-weight: 700; }
+  h3 { font-size: 18px; font-weight: 600; }
+  h4 { font-size: 15px; font-weight: 600; }
+  .text-sm { font-size: 12px; }
+  .text-xs { font-size: 11px; }
+  .text-lg { font-size: 16px; }
+  .text-muted { color: var(--text-muted); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-success { color: var(--success); }
+  .text-warning { color: var(--warning); }
+  .text-danger { color: var(--danger); }
+  .text-accent { color: var(--accent); }
+  .text-bold { font-weight: 700; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    /* sketch wobble effect */
+    box-shadow: 1px 1px 0 var(--border), -0.5px 0.5px 0 var(--border);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: var(--font-sketch);
+    font-size: 14px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-outlined {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+  }
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+  }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .btn-lg { padding: 12px 24px; font-size: 16px; }
+  .btn-fill { width: 100%; }
+
+  .input-group { display: flex; flex-direction: column; gap: 4px; }
+  .input-label { font-size: 12px; color: var(--text-secondary); }
+  .input {
+    padding: 10px 12px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: var(--font-sketch);
+    font-size: 13px;
+  }
+  .textarea { height: 72px; resize: none; }
+
+  .toggle {
+    width: 40px; height: 22px;
+    background: var(--border);
+    border-radius: 11px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle::after {
+    content: '';
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px; left: 3px;
+  }
+  .toggle.on::after { left: 21px; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    width: 100%;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-clean);
+  }
+  .badge-blue { background: rgba(56,139,253,0.2); color: #58a6ff; }
+  .badge-green { background: rgba(105,219,124,0.2); color: var(--success); }
+
+  .avatar {
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: var(--font-clean);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .avatar-32 { width: 32px; height: 32px; }
+  .avatar-36 { width: 36px; height: 36px; }
+  .avatar-40 { width: 40px; height: 40px; }
+  .avatar-80 { width: 80px; height: 80px; font-size: 24px; }
+
+  .icon {
+    width: 20px; height: 20px;
+    background: var(--text-muted);
+    border-radius: 4px;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .icon-lg { width: 32px; height: 32px; }
+  .icon-xl { width: 48px; height: 48px; border-radius: 8px; }
+
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    flex-shrink: 0;
+  }
+  .icon-btn .icon { width: 16px; height: 16px; }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--surface);
+    border-radius: 3px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .progress-bar .fill-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+
+  .img-placeholder {
+    background: var(--surface);
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: var(--font-clean);
+  }
+
+  .navbar {
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .sidebar {
+    border-right: 1px solid var(--border);
+    background: var(--panel);
+    flex-shrink: 0;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .sidebar-link.active {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .sidebar-link .icon { width: 16px; height: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .tabbar {
+    display: flex;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    padding: 8px 0 4px;
+  }
+  .tabbar-item {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 4px;
+  }
+  .tabbar-item.active { color: var(--accent); }
+  .tabbar-item::before {
+    content: '';
+    display: block;
+    width: 20px; height: 20px;
+    background: currentColor;
+    opacity: 0.3;
+    border-radius: 4px;
+    margin: 0 auto 4px;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  .table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(51,51,90,0.3);
+    color: var(--text-muted);
+  }
+
+  .breadcrumbs {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .breadcrumbs span { color: var(--accent); }
+
+  .link { color: var(--accent); text-decoration: none; font-size: 13px; }
+
+  .select {
+    padding: 8px 12px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: var(--font-sketch);
+    font-size: 13px;
+    appearance: none;
+  }
+
+  .radio, .checkbox {
+    display: flex; align-items: center; gap: 8px; font-size: 13px;
+  }
+  .radio::before {
+    content: '';
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .radio.selected::before {
+    border-color: var(--accent);
+    background: radial-gradient(circle, var(--accent) 4px, transparent 4px);
+  }
+</style>
+</head>
+<body>
+
+<div class="examples">
+
+<!-- ============ 01 LOGIN ============ -->
+<div>
+  <div class="example-label">01-login.atmos</div>
+  <div class="example-desc">Mobile login form — Stack layout, inputs, buttons, SSO options</div>
+  <div class="frame-phone">
+    <div class="content">
+      <div class="stack p-24">
+        <div style="height:80px"></div>
+        <div class="center"><div class="icon-xl"></div></div>
+        <div style="height:24px"></div>
+        <h2 class="text-center">Welcome Back</h2>
+        <p class="text-center text-muted" style="margin-top:4px;">Sign in to continue</p>
+        <div style="height:32px"></div>
+        <div class="stack gap-16">
+          <div class="input-group">
+            <span class="input-label">Email</span>
+            <div class="input">you@example.com</div>
+          </div>
+          <div class="input-group">
+            <span class="input-label">Password</span>
+            <div class="input">Enter password</div>
+          </div>
+        </div>
+        <div style="height:8px"></div>
+        <div style="text-align:right"><a class="link">Forgot password?</a></div>
+        <div style="height:24px"></div>
+        <button class="btn btn-primary btn-lg btn-fill">Sign In</button>
+        <div style="height:16px"></div>
+        <div class="divider"></div>
+        <div style="height:16px"></div>
+        <button class="btn btn-outlined btn-fill">Continue with Google</button>
+        <div style="height:8px"></div>
+        <button class="btn btn-outlined btn-fill">Continue with Apple</button>
+        <div style="height:32px"></div>
+        <div class="center" style="gap:4px;font-size:13px;">
+          <span class="text-muted">Don't have an account?</span>
+          <a class="link">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 DASHBOARD ============ -->
+<div>
+  <div class="example-label">02-dashboard.atmos</div>
+  <div class="example-desc">Admin dashboard — sidebar, navbar, stats cards, chart, data table</div>
+  <div class="frame-browser">
+    <div class="row" style="height:700px;">
+      <!-- Sidebar -->
+      <div class="sidebar" style="width:240px;">
+        <div class="stack p-16 gap-4" style="height:100%;">
+          <h4>Acme Inc</h4>
+          <div style="height:12px"></div>
+          <a class="sidebar-link active"><div class="icon"></div> Dashboard</a>
+          <a class="sidebar-link"><div class="icon"></div> Projects</a>
+          <a class="sidebar-link"><div class="icon"></div> Team</a>
+          <a class="sidebar-link"><div class="icon"></div> Analytics</a>
+          <a class="sidebar-link"><div class="icon"></div> Settings</a>
+          <div class="fill"></div>
+          <div class="divider"></div>
+          <div class="row gap-8" style="padding:8px 0;">
+            <div class="avatar avatar-32">JD</div>
+            <div class="stack gap-2">
+              <span class="text-sm text-bold">Jane Doe</span>
+              <span class="text-xs text-muted">jane@acme.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Main -->
+      <div class="stack fill">
+        <div class="navbar">
+          <div class="row p-16 gap-16">
+            <h3>Dashboard</h3>
+            <div class="fill"></div>
+            <div class="input" style="width:240px;">Search...</div>
+            <div class="icon-btn"><div class="icon"></div></div>
+            <div class="icon-btn" style="border-color:var(--accent);"><div class="icon" style="background:var(--accent);"></div></div>
+          </div>
+        </div>
+        <div class="stack p-24 gap-24" style="overflow:auto;">
+          <!-- Stats -->
+          <div class="row gap-16">
+            <div class="card fill p-20">
+              <div class="stack gap-4">
+                <span class="text-sm text-muted">Total Revenue</span>
+                <h2>$45,231</h2>
+                <span class="text-xs text-success">+20.1% from last month</span>
+              </div>
+            </div>
+            <div class="card fill p-20">
+              <div class="stack gap-4">
+                <span class="text-sm text-muted">Active Users</span>
+                <h2>2,350</h2>
+                <span class="text-xs text-success">+180 this week</span>
+              </div>
+            </div>
+            <div class="card fill p-20">
+              <div class="stack gap-4">
+                <span class="text-sm text-muted">Open Issues</span>
+                <h2>12</h2>
+                <span class="text-xs text-warning">-3 from yesterday</span>
+              </div>
+            </div>
+            <div class="card fill p-20">
+              <div class="stack gap-4">
+                <span class="text-sm text-muted">Uptime</span>
+                <h2>99.9%</h2>
+                <div class="progress-bar"><div class="fill-bar" style="width:99.9%"></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Chart + Activity -->
+          <div class="row gap-16">
+            <div class="card fill p-20">
+              <div class="card-title">Revenue Over Time</div>
+              <div class="img-placeholder" style="height:200px;">Chart placeholder</div>
+            </div>
+            <div class="card p-20" style="width:340px;">
+              <div class="card-title">Recent Activity</div>
+              <div class="stack gap-8">
+                <div class="text-sm text-secondary">Jane deployed v2.4.1</div>
+                <div class="text-sm text-secondary">Mike closed issue #234</div>
+                <div class="text-sm text-secondary">Sarah added new endpoint</div>
+                <div class="text-sm text-secondary">Bot: backup completed</div>
+                <div class="text-sm text-secondary">Jane updated billing</div>
+              </div>
+            </div>
+          </div>
+          <!-- Table -->
+          <div class="card p-20">
+            <div class="card-title">Recent Transactions</div>
+            <table class="table">
+              <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Feb 24</td><td>Payment from Acme</td><td>$1,250</td><td>Completed</td></tr>
+                <tr><td>Feb 23</td><td>Subscription renewal</td><td>$99</td><td>Completed</td></tr>
+                <tr><td>Feb 22</td><td>Refund to user #412</td><td>-$29</td><td>Pending</td></tr>
+                <tr><td>Feb 21</td><td>Payment from Beta Inc</td><td>$3,400</td><td>Completed</td></tr>
+                <tr><td>Feb 20</td><td>Server upgrade</td><td>-$500</td><td>Completed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 05 MOBILE APP ============ -->
+<div>
+  <div class="example-label">05-mobile-app.atmos — Page 1 of 2</div>
+  <div class="example-desc">Fitness app home — progress cards, quick actions grid, recent workouts, tab bar</div>
+  <div class="frame-phone">
+    <div class="content">
+      <div class="stack" style="height:100%;justify-content:space-between;">
+        <div class="stack" style="overflow:auto;">
+          <!-- Header -->
+          <div class="row p-20" style="padding-bottom:0;">
+            <div class="stack gap-2">
+              <span class="text-sm text-muted">Good morning,</span>
+              <h3>Sarah</h3>
+            </div>
+            <div class="fill"></div>
+            <div class="avatar avatar-40">SK</div>
+          </div>
+          <!-- Content -->
+          <div class="stack p-20 gap-20">
+            <!-- Today card -->
+            <div class="card p-20">
+              <div class="stack gap-16">
+                <span class="text-bold">Today's Progress</span>
+                <div class="row gap-16">
+                  <div class="stack gap-4 fill text-center">
+                    <span class="text-xs text-muted">Steps</span>
+                    <h3>8,432</h3>
+                    <div class="progress-bar"><div class="fill-bar" style="width:84%"></div></div>
+                    <span class="text-xs text-muted">84% of goal</span>
+                  </div>
+                  <div class="stack gap-4 fill text-center">
+                    <span class="text-xs text-muted">Calories</span>
+                    <h3>1,280</h3>
+                    <div class="progress-bar"><div class="fill-bar" style="width:64%"></div></div>
+                    <span class="text-xs text-muted">64% of goal</span>
+                  </div>
+                  <div class="stack gap-4 fill text-center">
+                    <span class="text-xs text-muted">Minutes</span>
+                    <h3>45</h3>
+                    <div class="progress-bar"><div class="fill-bar" style="width:75%"></div></div>
+                    <span class="text-xs text-muted">75% of goal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Continue workout -->
+            <div class="card p-20">
+              <div class="row gap-16 align-center">
+                <div class="icon-lg" style="border-radius:50%;"></div>
+                <div class="stack gap-2 fill">
+                  <span class="text-bold">Continue Workout</span>
+                  <span class="text-sm text-muted">Upper Body Strength - 15 min left</span>
+                </div>
+                <div class="icon" style="width:16px;height:16px;"></div>
+              </div>
+            </div>
+            <!-- Quick start -->
+            <span class="text-bold">Quick Start</span>
+            <div class="grid-2 gap-12">
+              <div class="card p-16"><div class="stack gap-8 text-center align-center"><div class="icon-lg"></div><span class="text-bold text-sm">Run</span></div></div>
+              <div class="card p-16"><div class="stack gap-8 text-center align-center"><div class="icon-lg"></div><span class="text-bold text-sm">Weights</span></div></div>
+              <div class="card p-16"><div class="stack gap-8 text-center align-center"><div class="icon-lg"></div><span class="text-bold text-sm">Cycle</span></div></div>
+              <div class="card p-16"><div class="stack gap-8 text-center align-center"><div class="icon-lg"></div><span class="text-bold text-sm">Swim</span></div></div>
+            </div>
+            <!-- Recent -->
+            <span class="text-bold">Recent Workouts</span>
+            <div class="stack gap-8">
+              <div class="card p-12"><div class="row gap-12 align-center"><div class="icon"></div><div class="stack gap-2 fill"><span class="text-bold text-sm">Upper Body Strength</span><span class="text-xs text-muted">Today, 30 min</span></div><span class="text-sm text-bold">320 cal</span></div></div>
+              <div class="card p-12"><div class="row gap-12 align-center"><div class="icon"></div><div class="stack gap-2 fill"><span class="text-bold text-sm">Morning Run</span><span class="text-xs text-muted">Yesterday, 45 min</span></div><span class="text-sm text-bold">480 cal</span></div></div>
+              <div class="card p-12"><div class="row gap-12 align-center"><div class="icon"></div><div class="stack gap-2 fill"><span class="text-bold text-sm">Evening Ride</span><span class="text-xs text-muted">2 days ago, 60 min</span></div><span class="text-sm text-bold">550 cal</span></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Tab bar -->
+        <div class="tabbar">
+          <div class="tabbar-item active">Home</div>
+          <div class="tabbar-item">Workouts</div>
+          <div class="tabbar-item">Stats</div>
+          <div class="tabbar-item">Profile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

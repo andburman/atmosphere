@@ -1,0 +1,193 @@
+// Mobile fitness app — multiple pages, bottom tab bar, lists, progress, charts
+// Tests: multi-page document, phone frame, TabBar, List, Progress, mixed layouts
+
+Page "Home" (frame: phone) {
+  Stack(gap: 0) {
+
+    // Status area
+    Stack(padding: 20, paddingBottom: 0) {
+      Row(align: center) {
+        Stack(gap: 2) {
+          Text "Good morning," (size: sm, color: muted)
+          Heading "Sarah" (level: 3)
+        }
+        Spacer(width: fill)
+        Avatar(size: 40, name: "SK")
+      }
+    }
+
+    // Main scrollable content
+    Stack(padding: 20, gap: 20) {
+
+      // Today's summary card
+      Card(padding: 20) {
+        Stack(gap: 16) {
+          Text "Today's Progress" (weight: bold)
+          Row(gap: 16) {
+            Stack(gap: 4, width: fill, align: center) {
+              Text "Steps" (size: xs, color: muted)
+              Heading "8,432" (level: 3)
+              Progress(value: 84, max: 100)
+              Text "84% of goal" (size: xs, color: muted)
+            }
+            Stack(gap: 4, width: fill, align: center) {
+              Text "Calories" (size: xs, color: muted)
+              Heading "1,280" (level: 3)
+              Progress(value: 64, max: 100)
+              Text "64% of goal" (size: xs, color: muted)
+            }
+            Stack(gap: 4, width: fill, align: center) {
+              Text "Minutes" (size: xs, color: muted)
+              Heading "45" (level: 3)
+              Progress(value: 75, max: 100)
+              Text "75% of goal" (size: xs, color: muted)
+            }
+          }
+        }
+      }
+
+      // Active workout
+      Card(padding: 20) {
+        Row(gap: 16, align: center) {
+          Icon "play-circle" (size: 40)
+          Stack(gap: 2, width: fill) {
+            Text "Continue Workout" (weight: bold)
+            Text "Upper Body Strength - 15 min left" (size: sm, color: muted)
+          }
+          Icon "chevron-right" (size: 20)
+        }
+      }
+
+      // Quick actions
+      Text "Quick Start" (weight: bold)
+      Grid(cols: 2, gap: 12) {
+        Card(padding: 16) {
+          Stack(gap: 8, align: center) {
+            Icon "footprints" (size: 32)
+            Text "Run" (weight: bold, size: sm)
+          }
+        }
+        Card(padding: 16) {
+          Stack(gap: 8, align: center) {
+            Icon "dumbbell" (size: 32)
+            Text "Weights" (weight: bold, size: sm)
+          }
+        }
+        Card(padding: 16) {
+          Stack(gap: 8, align: center) {
+            Icon "bike" (size: 32)
+            Text "Cycle" (weight: bold, size: sm)
+          }
+        }
+        Card(padding: 16) {
+          Stack(gap: 8, align: center) {
+            Icon "waves" (size: 32)
+            Text "Swim" (weight: bold, size: sm)
+          }
+        }
+      }
+
+      // Recent workouts
+      Text "Recent Workouts" (weight: bold)
+      Stack(gap: 8) {
+        Card(padding: 12) {
+          Row(gap: 12, align: center) {
+            Icon "dumbbell" (size: 24)
+            Stack(gap: 2, width: fill) {
+              Text "Upper Body Strength" (weight: bold, size: sm)
+              Text "Today, 30 min" (size: xs, color: muted)
+            }
+            Text "320 cal" (size: sm, weight: bold)
+          }
+        }
+        Card(padding: 12) {
+          Row(gap: 12, align: center) {
+            Icon "footprints" (size: 24)
+            Stack(gap: 2, width: fill) {
+              Text "Morning Run" (weight: bold, size: sm)
+              Text "Yesterday, 45 min" (size: xs, color: muted)
+            }
+            Text "480 cal" (size: sm, weight: bold)
+          }
+        }
+        Card(padding: 12) {
+          Row(gap: 12, align: center) {
+            Icon "bike" (size: 24)
+            Stack(gap: 2, width: fill) {
+              Text "Evening Ride" (weight: bold, size: sm)
+              Text "2 days ago, 60 min" (size: xs, color: muted)
+            }
+            Text "550 cal" (size: sm, weight: bold)
+          }
+        }
+      }
+    }
+
+    // Bottom tab bar
+    TabBar(items: ["Home", "Workouts", "Stats", "Profile"], active: 0)
+  }
+}
+
+
+Page "Workout List" (frame: phone) {
+  Stack(gap: 0) {
+
+    // Header
+    Navbar {
+      Row(padding: 16, align: center) {
+        Heading "Workouts" (level: 3)
+        Spacer(width: fill)
+        IconButton "filter" (variant: ghost)
+        IconButton "plus" (variant: primary)
+      }
+    }
+
+    // Search
+    Stack(padding: 16, paddingTop: 8, paddingBottom: 8) {
+      Input(placeholder: "Search workouts...", type: search)
+    }
+
+    // Categories
+    Stack(padding: 16, paddingTop: 0, gap: 16) {
+      Row(gap: 8) {
+        Button("All", primary, size: sm)
+        Button("Strength", outlined, size: sm)
+        Button("Cardio", outlined, size: sm)
+        Button("Yoga", outlined, size: sm)
+      }
+
+      // Workout cards
+      Stack(gap: 12) {
+        Card(padding: 0) {
+          Stack {
+            Image(width: fill, height: 140, alt: "HIIT Workout")
+            Stack(padding: 12, gap: 4) {
+              Row(gap: 8, align: center) {
+                Badge "Popular" (color: green)
+                Text "30 min" (size: xs, color: muted)
+              }
+              Text "Full Body HIIT" (weight: bold)
+              Text "High intensity interval training for all levels" (size: sm, color: muted)
+            }
+          }
+        }
+        Card(padding: 0) {
+          Stack {
+            Image(width: fill, height: 140, alt: "Yoga Flow")
+            Stack(padding: 12, gap: 4) {
+              Row(gap: 8, align: center) {
+                Badge "New" (color: blue)
+                Text "45 min" (size: xs, color: muted)
+              }
+              Text "Morning Yoga Flow" (weight: bold)
+              Text "Gentle stretching and breathwork" (size: sm, color: muted)
+            }
+          }
+        }
+      }
+    }
+
+    // Bottom tab bar
+    TabBar(items: ["Home", "Workouts", "Stats", "Profile"], active: 1)
+  }
+}

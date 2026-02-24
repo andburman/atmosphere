@@ -1,0 +1,109 @@
+// Dashboard — complex browser layout with sidebar, navbar, data tables, stats cards
+// Tests: nested layouts, Row+Stack combos, Table, multiple containers, device frame
+
+Page "Dashboard" (frame: browser) {
+  Row(gap: 0) {
+
+    // Sidebar
+    Sidebar(width: 240) {
+      Stack(padding: 16, gap: 4) {
+        Heading "Acme Inc" (level: 4)
+        Spacer(height: 12)
+
+        // Nav items
+        Link "Dashboard" (icon: "home", active: true)
+        Link "Projects" (icon: "folder")
+        Link "Team" (icon: "users")
+        Link "Analytics" (icon: "bar-chart")
+        Link "Settings" (icon: "settings")
+
+        Spacer(height: fill)
+
+        Divider
+        Row(gap: 8, align: center) {
+          Avatar(size: 32, name: "JD")
+          Stack(gap: 2) {
+            Text "Jane Doe" (size: sm, weight: bold)
+            Text "jane@acme.com" (size: xs, color: muted)
+          }
+        }
+      }
+    }
+
+    // Main content
+    Stack(width: fill) {
+
+      // Top navbar
+      Navbar {
+        Row(padding: 16, align: center) {
+          Heading "Dashboard" (level: 3)
+          Spacer(width: fill)
+          Input(placeholder: "Search...", type: search, width: 240)
+          IconButton "bell" (variant: ghost)
+          IconButton "plus" (variant: primary)
+        }
+      }
+
+      // Content area
+      Stack(padding: 24, gap: 24) {
+
+        // Stats row
+        Row(gap: 16) {
+          Card(width: fill, padding: 20) {
+            Stack(gap: 4) {
+              Text "Total Revenue" (size: sm, color: muted)
+              Heading "$45,231" (level: 2)
+              Text "+20.1% from last month" (size: xs, color: success)
+            }
+          }
+          Card(width: fill, padding: 20) {
+            Stack(gap: 4) {
+              Text "Active Users" (size: sm, color: muted)
+              Heading "2,350" (level: 2)
+              Text "+180 this week" (size: xs, color: success)
+            }
+          }
+          Card(width: fill, padding: 20) {
+            Stack(gap: 4) {
+              Text "Open Issues" (size: sm, color: muted)
+              Heading "12" (level: 2)
+              Text "-3 from yesterday" (size: xs, color: warning)
+            }
+          }
+          Card(width: fill, padding: 20) {
+            Stack(gap: 4) {
+              Text "Uptime" (size: sm, color: muted)
+              Heading "99.9%" (level: 2)
+              Progress(value: 99.9, max: 100)
+            }
+          }
+        }
+
+        // Chart + Recent activity
+        Row(gap: 16) {
+          Card(width: "60%", title: "Revenue Over Time") {
+            // Placeholder for chart
+            Image(width: fill, height: 240, alt: "Revenue chart")
+          }
+          Card(width: "40%", title: "Recent Activity") {
+            List(items: [
+              "Jane deployed v2.4.1",
+              "Mike closed issue #234",
+              "Sarah added new endpoint",
+              "Bot: backup completed",
+              "Jane updated billing"
+            ])
+          }
+        }
+
+        // Data table
+        Card(title: "Recent Transactions") {
+          Table(
+            columns: ["Date", "Description", "Amount", "Status"],
+            rows: 8
+          )
+        }
+      }
+    }
+  }
+}

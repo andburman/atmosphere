@@ -1,0 +1,97 @@
+// Settings page — form-heavy with tabs, toggles, sections
+// Tests: Tabs, Toggle, Select, Checkbox, Radio, form patterns, grouped inputs
+
+Page "Settings" (frame: browser) {
+  Stack(padding: 32, gap: 24) {
+
+    Heading "Settings" (level: 2)
+
+    Tabs(items: ["Profile", "Notifications", "Security", "Billing"], active: 0) {
+
+      // Profile tab content
+      Stack(gap: 24) {
+
+        // Avatar section
+        Card(padding: 24) {
+          Row(gap: 24, align: center) {
+            Avatar(size: 80, name: "JD")
+            Stack(gap: 8) {
+              Heading "Jane Doe" (level: 4)
+              Text "jane@acme.com" (color: muted)
+              Button("Change avatar", secondary, size: sm)
+            }
+          }
+        }
+
+        // Personal info
+        Card(title: "Personal Information", padding: 24) {
+          Stack(gap: 16) {
+            Row(gap: 16) {
+              Input(label: "First Name", placeholder: "Jane", width: fill)
+              Input(label: "Last Name", placeholder: "Doe", width: fill)
+            }
+            Input(label: "Email", placeholder: "jane@acme.com", type: email)
+            Input(label: "Phone", placeholder: "+1 (555) 123-4567", type: tel)
+            Textarea(label: "Bio", rows: 3, placeholder: "Tell us about yourself...")
+            Select("Timezone", options: [
+              "Pacific Time (PT)",
+              "Mountain Time (MT)",
+              "Central Time (CT)",
+              "Eastern Time (ET)",
+              "UTC"
+            ])
+            Select("Language", options: ["English", "Spanish", "French", "German", "Japanese"])
+          }
+        }
+
+        // Preferences
+        Card(title: "Preferences", padding: 24) {
+          Stack(gap: 16) {
+            Row(align: center) {
+              Stack(gap: 2, width: fill) {
+                Text "Dark mode" (weight: bold)
+                Text "Use dark theme across the application" (size: sm, color: muted)
+              }
+              Toggle "Dark mode" (on: true)
+            }
+            Divider
+            Row(align: center) {
+              Stack(gap: 2, width: fill) {
+                Text "Compact view" (weight: bold)
+                Text "Reduce spacing in lists and tables" (size: sm, color: muted)
+              }
+              Toggle "Compact view" (on: false)
+            }
+            Divider
+            Row(align: center) {
+              Stack(gap: 2, width: fill) {
+                Text "Show tooltips" (weight: bold)
+                Text "Display helpful tooltips on hover" (size: sm, color: muted)
+              }
+              Toggle "Show tooltips" (on: true)
+            }
+          }
+        }
+
+        // Danger zone
+        Card(title: "Danger Zone", padding: 24) {
+          Stack(gap: 16) {
+            Row(align: center) {
+              Stack(gap: 2, width: fill) {
+                Text "Delete account" (weight: bold, color: danger)
+                Text "Permanently delete your account and all data" (size: sm, color: muted)
+              }
+              Button("Delete Account", variant: danger, size: sm)
+            }
+          }
+        }
+
+        // Save bar
+        Row(align: end, gap: 12) {
+          Button("Cancel", secondary)
+          Button("Save Changes", primary)
+        }
+      }
+    }
+  }
+}

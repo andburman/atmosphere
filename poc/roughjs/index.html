@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmosphere - rough.js Performance POC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1A1A2E;
+      color: #E0E0F0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Controls bar */
+    #controls {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #controls button {
+      background: #252542;
+      color: #C0C0D8;
+      border: 1px solid #444468;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #controls button:hover {
+      background: #333360;
+    }
+    #controls button.active {
+      background: #4A4A80;
+      border-color: #6666AA;
+      color: #fff;
+    }
+    #controls .separator {
+      width: 1px;
+      height: 24px;
+      background: #444468;
+    }
+    #controls .label {
+      font-size: 12px;
+      color: #8888AA;
+      margin-right: -4px;
+    }
+
+    /* Timing overlay */
+    #overlay {
+      position: fixed;
+      top: 56px;
+      left: 12px;
+      z-index: 10;
+      background: rgba(20, 20, 40, 0.92);
+      border: 1px solid #444468;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 13px;
+      line-height: 1.7;
+      min-width: 380px;
+      backdrop-filter: blur(8px);
+    }
+    #overlay h3 {
+      font-size: 14px;
+      color: #8888CC;
+      margin-bottom: 8px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    #overlay .metric {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #overlay .metric .value {
+      font-variant-numeric: tabular-nums;
+      color: #AAAADD;
+      font-weight: 500;
+    }
+    #overlay .criteria {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #333355;
+    }
+    #overlay .criteria .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #overlay .criteria .pass { color: #66CC88; }
+    #overlay .criteria .fail { color: #DD6666; }
+    #overlay .criteria .label { color: #9999BB; flex: 1; }
+    #overlay .criteria .threshold { color: #777799; font-size: 12px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <button id="btn-cold">Cold Render</button>
+    <button id="btn-warm">Warm Render</button>
+    <button id="btn-pan">Pan Test</button>
+    <div class="separator"></div>
+    <span class="label">Shapes:</span>
+    <button class="shape-count" data-count="50">50</button>
+    <button class="shape-count" data-count="100">100</button>
+    <button class="shape-count active" data-count="200">200</button>
+    <button class="shape-count" data-count="500">500</button>
+    <div class="separator"></div>
+    <button id="btn-toggle-overlay">Hide Overlay</button>
+  </div>
+
+  <div id="overlay">
+    <h3>Timing Results</h3>
+    <div id="metrics">
+      <div class="metric"><span>Cold render:</span><span class="value" id="m-cold">--</span></div>
+      <div class="metric"><span>Warm render:</span><span class="value" id="m-warm">--</span></div>
+      <div class="metric"><span>Cache generation:</span><span class="value" id="m-cache">--</span></div>
+      <div class="metric"><span>Pure draw time:</span><span class="value" id="m-draw">--</span></div>
+      <div class="metric"><span>Pan avg frame:</span><span class="value" id="m-pan">--</span></div>
+    </div>
+    <div class="criteria" id="criteria">
+      <div class="row"><span id="c-cold-icon">--</span><span class="label">Cold render (200)</span><span class="threshold">&lt; 500ms</span></div>
+      <div class="row"><span id="c-warm-icon">--</span><span class="label">Warm render (200)</span><span class="threshold">&lt; 16ms</span></div>
+      <div class="row"><span id="c-cache-icon">--</span><span class="label">Cache generation</span><span class="threshold">&lt; 400ms</span></div>
+      <div class="row"><span id="c-pan-icon">--</span><span class="label">Avg frame during pan</span><span class="threshold">&lt; 16ms</span></div>
+    </div>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <!-- rough.js from CDN (UMD build) -->
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.cjs.min.js"></script>
+
+  <script>
+    // ========================================================================
+    // Canvas setup with device pixel ratio
+    // ========================================================================
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      if (lastShapeCount) runColdRender();
+    });
+
+    const rc = rough.canvas(canvas);
+
+    // ========================================================================
+    // Seeded random (mulberry32)
+    // ========================================================================
+    function mulberry32(seed) {
+      return function() {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    // ========================================================================
+    // Shape generation
+    // ========================================================================
+    const STYLE = {
+      roughness: 1.2,
+      fillStyle: 'hachure',
+      bowing: 1,
+      strokeWidth: 1.5,
+      stroke: '#9898B0',
+      fill: '#252542',
+    };
+
+    // Distribution ratios (out of 200 target):
+    // 50 cards, 40 buttons, 30 inputs, 20 circles, 30 lines, 30 text = 200
+    const RATIOS = {
+      card:   50 / 200,
+      button: 40 / 200,
+      input:  30 / 200,
+      circle: 20 / 200,
+      line:   30 / 200,
+      text:   30 / 200,
+    };
+
+    function generateShapeDescriptors(count) {
+      const shapes = [];
+      const rng = mulberry32(42);
+
+      // Calculate per-type counts
+      const counts = {};
+      let assigned = 0;
+      const types = Object.keys(RATIOS);
+      for (let i = 0; i < types.length - 1; i++) {
+        counts[types[i]] = Math.round(count * RATIOS[types[i]]);
+        assigned += counts[types[i]];
+      }
+      counts[types[types.length - 1]] = count - assigned;
+
+      // Grid layout parameters
+      const cols = Math.ceil(Math.sqrt(count * 1.5));
+      const cellW = 320;
+      const cellH = 240;
+      const startX = 40;
+      const startY = 80;
+
+      let idx = 0;
+      for (const type of types) {
+        for (let i = 0; i < counts[type]; i++) {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const cx = startX + col * cellW;
+          const cy = startY + row * cellH;
+
+          const shape = { type, idx, seed: (idx + 1) * 7919 };
+
+          switch (type) {
+            case 'card': {
+              const w = 150 + rng() * 150;
+              const h = 100 + rng() * 100;
+              shape.x = cx;
+              shape.y = cy;
+              shape.w = w;
+              shape.h = h;
+              break;
+            }
+            case 'button': {
+              shape.x = cx + 10;
+              shape.y = cy + 10;
+              shape.w = 120;
+              shape.h = 40;
+              shape.label = ['Submit', 'Cancel', 'Save', 'Next', 'Back', 'OK', 'Edit', 'Delete'][i % 8];
+              break;
+            }
+            case 'input': {
+              shape.x = cx + 5;
+              shape.y = cy + 5;
+              shape.w = 200;
+              shape.h = 40;
+              shape.placeholder = ['Name...', 'Email...', 'Search...', 'Phone...', 'Address...'][i % 5];
+              break;
+            }
+            case 'circle': {
+              shape.cx = cx + 30;
+              shape.cy = cy + 30;
+              shape.r = 16 + rng() * 8;
+              break;
+            }
+            case 'line': {
+              shape.x1 = cx;
+              shape.y1 = cy + 20;
+              shape.x2 = cx + 100 + rng() * 180;
+              shape.y2 = cy + 20;
+              break;
+            }
+            case 'text': {
+              shape.x = cx + 5;
+              shape.y = cy + 20;
+              shape.text = ['Header', 'Label', 'Title', 'Subtitle', 'Caption', 'Note'][i % 6];
+              break;
+            }
+          }
+          shapes.push(shape);
+          idx++;
+        }
+      }
+      return shapes;
+    }
+
+    // ========================================================================
+    // Cache: Map<string, RoughDrawable>
+    // ========================================================================
+    let drawableCache = new Map();
+
+    function cacheKey(shape) {
+      return `${shape.type}_${shape.idx}_${shape.seed}`;
+    }
+
+    function generateDrawable(shape) {
+      const opts = {
+        ...STYLE,
+        seed: shape.seed,
+      };
+
+      switch (shape.type) {
+        case 'card':
+          return rc.generator.rectangle(shape.x, shape.y, shape.w, shape.h, {
+            ...opts,
+            roughness: 1.0 + (shape.idx % 5) * 0.1,
+          });
+        case 'button':
+          return rc.generator.rectangle(shape.x, shape.y, shape.w, shape.h, {
+            ...opts,
+            roughness: 1.0,
+            fill: '#303060',
+          });
+        case 'input':
+          return rc.generator.rectangle(shape.x, shape.y, shape.w, shape.h, {
+            ...opts,
+            roughness: 0.8,
+            fill: '#1E1E38',
+            fillStyle: 'solid',
+          });
+        case 'circle':
+          return rc.generator.circle(shape.cx, shape.cy, shape.r * 2, {
+            ...opts,
+            roughness: 1.5,
+            fill: '#354060',
+          });
+        case 'line':
+          return rc.generator.line(shape.x1, shape.y1, shape.x2, shape.y2, {
+            ...opts,
+            roughness: 1.0,
+          });
+        default:
+          return null;
+      }
+    }
+
+    // ========================================================================
+    // Drawing
+    // ========================================================================
+    function clearCanvas() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#1A1A2E';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
+
+    function drawFromDrawable(drawable) {
+      if (drawable) {
+        rc.draw(drawable);
+      }
+    }
+
+    function drawTextElements(shapes, offsetX = 0, offsetY = 0) {
+      ctx.save();
+      ctx.font = '14px "Segoe UI", system-ui, sans-serif';
+
+      for (const shape of shapes) {
+        if (shape.type === 'text') {
+          ctx.fillStyle = '#B0B0D0';
+          ctx.fillText(shape.text, shape.x + offsetX, shape.y + offsetY);
+        }
+        if (shape.type === 'button' && shape.label) {
+          ctx.fillStyle = '#C8C8E8';
+          ctx.textAlign = 'center';
+          ctx.fillText(shape.label, shape.x + shape.w / 2 + offsetX, shape.y + shape.h / 2 + 5 + offsetY);
+          ctx.textAlign = 'start';
+        }
+        if (shape.type === 'input' && shape.placeholder) {
+          ctx.fillStyle = '#666680';
+          ctx.fillText(shape.placeholder, shape.x + 10 + offsetX, shape.y + shape.h / 2 + 5 + offsetY);
+        }
+      }
+      ctx.restore();
+    }
+
+    // ========================================================================
+    // Benchmark functions
+    // ========================================================================
+    let lastShapeCount = 200;
+    let currentShapes = [];
+    let timings = {};
+
+    function runColdRender() {
+      drawableCache.clear();
+      const shapes = generateShapeDescriptors(lastShapeCount);
+      currentShapes = shapes;
+
+      // Cold render: generate + cache + draw
+      const t0 = performance.now();
+
+      clearCanvas();
+      for (const shape of shapes) {
+        const drawable = generateDrawable(shape);
+        if (drawable) {
+          drawableCache.set(cacheKey(shape), drawable);
+          drawFromDrawable(drawable);
+        }
+      }
+      drawTextElements(shapes);
+
+      const t1 = performance.now();
+      timings.cold = t1 - t0;
+
+      // Separately measure cache generation time
+      drawableCache.clear();
+      const tc0 = performance.now();
+      for (const shape of shapes) {
+        const drawable = generateDrawable(shape);
+        if (drawable) {
+          drawableCache.set(cacheKey(shape), drawable);
+        }
+      }
+      const tc1 = performance.now();
+      timings.cache = tc1 - tc0;
+
+      updateDisplay();
+    }
+
+    function runWarmRender() {
+      if (drawableCache.size === 0) {
+        // Need to generate cache first
+        const shapes = currentShapes.length ? currentShapes : generateShapeDescriptors(lastShapeCount);
+        currentShapes = shapes;
+        for (const shape of shapes) {
+          const drawable = generateDrawable(shape);
+          if (drawable) {
+            drawableCache.set(cacheKey(shape), drawable);
+          }
+        }
+      }
+
+      const shapes = currentShapes;
+
+      // Warm render: draw from cache only
+      const t0 = performance.now();
+      clearCanvas();
+      for (const shape of shapes) {
+        const drawable = drawableCache.get(cacheKey(shape));
+        if (drawable) {
+          drawFromDrawable(drawable);
+        }
+      }
+      drawTextElements(shapes);
+      const t1 = performance.now();
+      timings.warm = t1 - t0;
+      timings.draw = timings.warm; // pure draw = warm render since all from cache
+
+      updateDisplay();
+    }
+
+    function runPanTest() {
+      if (drawableCache.size === 0) {
+        runColdRender();
+      }
+
+      const shapes = currentShapes;
+      const totalFrames = 60;
+      const frameTimes = [];
+      let frame = 0;
+
+      function panFrame() {
+        const t0 = performance.now();
+
+        const offsetX = Math.sin(frame * 0.1) * 30;
+        const offsetY = Math.cos(frame * 0.1) * 20;
+
+        clearCanvas();
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        for (const shape of shapes) {
+          const drawable = drawableCache.get(cacheKey(shape));
+          if (drawable) {
+            drawFromDrawable(drawable);
+          }
+        }
+        drawTextElements(shapes, 0, 0);
+        ctx.restore();
+
+        const t1 = performance.now();
+        frameTimes.push(t1 - t0);
+        frame++;
+
+        if (frame < totalFrames) {
+          requestAnimationFrame(panFrame);
+        } else {
+          const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
+          timings.pan = avg;
+          updateDisplay();
+        }
+      }
+
+      requestAnimationFrame(panFrame);
+    }
+
+    // ========================================================================
+    // Display update
+    // ========================================================================
+    function fmt(ms) {
+      if (ms === undefined || ms === null) return '--';
+      return ms < 1 ? ms.toFixed(3) + ' ms' : ms.toFixed(2) + ' ms';
+    }
+
+    function updateDisplay() {
+      document.getElementById('m-cold').textContent = fmt(timings.cold);
+      document.getElementById('m-warm').textContent = fmt(timings.warm);
+      document.getElementById('m-cache').textContent = fmt(timings.cache);
+      document.getElementById('m-draw').textContent = fmt(timings.draw);
+      document.getElementById('m-pan').textContent = fmt(timings.pan);
+
+      // Pass/fail criteria (only evaluated at 200 shapes)
+      const is200 = lastShapeCount === 200;
+
+      function icon(pass, el) {
+        if (!is200 || pass === null || pass === undefined) {
+          el.textContent = '--';
+          el.className = '';
+        } else {
+          el.textContent = pass ? '\u2705' : '\u274C';
+          el.className = pass ? 'pass' : 'fail';
+        }
+      }
+
+      icon(timings.cold !== undefined ? timings.cold < 500 : null, document.getElementById('c-cold-icon'));
+      icon(timings.warm !== undefined ? timings.warm < 16 : null, document.getElementById('c-warm-icon'));
+      icon(timings.cache !== undefined ? timings.cache < 400 : null, document.getElementById('c-cache-icon'));
+      icon(timings.pan !== undefined ? timings.pan < 16 : null, document.getElementById('c-pan-icon'));
+    }
+
+    // ========================================================================
+    // Controls
+    // ========================================================================
+    document.getElementById('btn-cold').addEventListener('click', () => {
+      timings = {};
+      runColdRender();
+    });
+
+    document.getElementById('btn-warm').addEventListener('click', () => {
+      runWarmRender();
+    });
+
+    document.getElementById('btn-pan').addEventListener('click', () => {
+      runPanTest();
+    });
+
+    // Shape count toggles
+    document.querySelectorAll('.shape-count').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shape-count').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        lastShapeCount = parseInt(btn.dataset.count, 10);
+        timings = {};
+        drawableCache.clear();
+        currentShapes = [];
+        runColdRender();
+      });
+    });
+
+    // Toggle overlay
+    const overlayEl = document.getElementById('overlay');
+    const toggleBtn = document.getElementById('btn-toggle-overlay');
+    toggleBtn.addEventListener('click', () => {
+      overlayEl.classList.toggle('hidden');
+      toggleBtn.textContent = overlayEl.classList.contains('hidden') ? 'Show Overlay' : 'Hide Overlay';
+    });
+
+    // ========================================================================
+    // Initial render
+    // ========================================================================
+    runColdRender();
+  </script>
+</body>
+</html>

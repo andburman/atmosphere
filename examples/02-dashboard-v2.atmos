@@ -1,0 +1,106 @@
+// Dashboard v2 — using Define/Use for repeated patterns
+// Tests: Define with Slot, stat cards, sidebar nav, activity items
+
+// ── Definitions ─────────────────────────────────────
+
+Define StatCard(label, value) {
+  Card(width: fill, padding: 20) {
+    Stack(gap: 4) {
+      Text $label (size: sm, color: muted)
+      Heading $value (level: 2)
+      Slot
+    }
+  }
+}
+
+Define NavLink(label, icon, active: false) {
+  Link $label (icon: $icon, active: $active)
+}
+
+Define ActivityItem(text) {
+  Text $text (size: sm, color: secondary)
+}
+
+// ── Page ────────────────────────────────────────────
+
+Page "Dashboard" (frame: browser) {
+  Row(gap: 0) {
+
+    Sidebar(width: 240) {
+      Stack(padding: 16, gap: 4) {
+        Heading "Acme Inc" (level: 4)
+        Spacer(height: 12)
+
+        NavLink("Dashboard", "home", active: true)
+        NavLink("Projects", "folder")
+        NavLink("Team", "users")
+        NavLink("Analytics", "bar-chart")
+        NavLink("Settings", "settings")
+
+        Spacer(height: fill)
+
+        Divider
+        Row(gap: 8, align: center) {
+          Avatar(size: 32, name: "JD")
+          Stack(gap: 2) {
+            Text "Jane Doe" (size: sm, weight: bold)
+            Text "jane@acme.com" (size: xs, color: muted)
+          }
+        }
+      }
+    }
+
+    Stack(width: fill) {
+      Navbar {
+        Row(padding: 16, align: center) {
+          Heading "Dashboard" (level: 3)
+          Spacer(width: fill)
+          Input(placeholder: "Search...", type: search, width: 240)
+          IconButton "bell" (variant: ghost)
+          IconButton "plus" (variant: primary)
+        }
+      }
+
+      Stack(padding: 24, gap: 24) {
+
+        // Stats — each StatCard uses Slot for the extra detail line
+        Row(gap: 16) {
+          StatCard("Total Revenue", "$45,231") {
+            Text "+20.1% from last month" (size: xs, color: success)
+          }
+          StatCard("Active Users", "2,350") {
+            Text "+180 this week" (size: xs, color: success)
+          }
+          StatCard("Open Issues", "12") {
+            Text "-3 from yesterday" (size: xs, color: warning)
+          }
+          StatCard("Uptime", "99.9%") {
+            Progress(value: 99.9, max: 100)
+          }
+        }
+
+        Row(gap: 16) {
+          Card(width: "60%", title: "Revenue Over Time") {
+            Image(width: fill, height: 240, alt: "Revenue chart")
+          }
+          Card(width: "40%", title: "Recent Activity") {
+            Stack(gap: 8) {
+              ActivityItem("Jane deployed v2.4.1")
+              ActivityItem("Mike closed issue #234")
+              ActivityItem("Sarah added new endpoint")
+              ActivityItem("Bot: backup completed")
+              ActivityItem("Jane updated billing")
+            }
+          }
+        }
+
+        Card(title: "Recent Transactions") {
+          Table(
+            columns: ["Date", "Description", "Amount", "Status"],
+            rows: 8
+          )
+        }
+      }
+    }
+  }
+}

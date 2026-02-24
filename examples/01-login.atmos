@@ -1,0 +1,60 @@
+// Login page — simple mobile form
+// Tests: Page with frame, Stack layout, basic inputs, buttons, text, links
+
+Page "Login" (frame: phone) {
+  Stack(padding: 24, gap: 0) {
+
+    Spacer(height: 80)
+
+    // Logo area
+    Center {
+      Icon "lock" (size: 48)
+    }
+
+    Spacer(height: 24)
+
+    Center {
+      Heading "Welcome Back" (level: 2)
+    }
+    Center {
+      Text "Sign in to continue" (color: muted)
+    }
+
+    Spacer(height: 32)
+
+    // Form
+    Stack(gap: 16) {
+      Input(label: "Email", placeholder: "you@example.com", type: email)
+      Input(label: "Password", placeholder: "Enter password", type: password)
+    }
+
+    Spacer(height: 8)
+
+    Row(align: end) {
+      Link "Forgot password?"
+    }
+
+    Spacer(height: 24)
+
+    Button("Sign In", primary, size: lg, width: fill)
+
+    Spacer(height: 16)
+
+    Divider
+
+    Spacer(height: 16)
+
+    Button("Continue with Google", outlined, width: fill)
+    Spacer(height: 8)
+    Button("Continue with Apple", outlined, width: fill)
+
+    Spacer(height: 32)
+
+    Center {
+      Row(gap: 4) {
+        Text "Don't have an account?"
+        Link "Sign up"
+      }
+    }
+  }
+}

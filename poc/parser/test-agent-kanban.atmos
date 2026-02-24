@@ -1,0 +1,96 @@
+Define TaskCard(title, assignee, priority, due, priorityColor) {
+  Card(padding: 12, width: fill) {
+    Stack(gap: 8) {
+      Text $title (size: sm, weight: bold)
+      Row(gap: 6, align: center) {
+        Badge $priority (color: $priorityColor)
+        Spacer(width: fill)
+        Avatar(size: 24, name: $assignee)
+      }
+      Text $due (size: sm, color: muted)
+    }
+  }
+}
+
+Define KanbanColumn(title, count, accentColor) {
+  Stack(gap: 0, padding: 0) {
+    Row(gap: 8, align: center, padding: 12) {
+      Text $title (weight: bold, size: md)
+      Badge $count (color: $accentColor)
+      Spacer(width: fill)
+      IconButton "plus" (variant: ghost, size: sm)
+    }
+    Slot
+  }
+}
+
+Page "Project Board" (frame: browser) {
+  Stack(gap: 0) {
+    Navbar {
+      Row(gap: 16, align: center, padding: 16) {
+        Icon "layout" (size: 20)
+        Text "Atmosphere" (weight: bold, size: lg)
+        Divider
+        Breadcrumbs(items: ["Workspace", "Product Team", "Q1 Roadmap"])
+        Spacer(width: fill)
+        Row(gap: 8, align: center) {
+          Select "Assignee" (options: ["All Members", "Sarah", "Marcus", "Priya", "Alex"], width: 160)
+          Select "Priority" (options: ["All Priorities", "High", "Medium", "Low"], width: 160)
+          Button "Filter" (variant: outlined, size: sm)
+          Divider
+          Button "+ Add Task" (variant: primary, size: sm)
+        }
+      }
+    }
+
+    Row(gap: 0, align: center, padding: 16) {
+      Tabs(items: ["Board", "List", "Timeline", "Calendar"], active: 0) {
+        Row(gap: 0)
+      }
+      Spacer(width: fill)
+      Row(gap: 8) {
+        Text "5 members" (size: sm, color: muted)
+        Row(gap: 0) {
+          Avatar(size: 32, name: "SC")
+          Avatar(size: 32, name: "MW")
+          Avatar(size: 32, name: "PN")
+          Avatar(size: 32, name: "AR")
+          Avatar(size: 32, name: "JK")
+        }
+      }
+    }
+
+    Row(gap: 16, padding: 16) {
+      Stack(gap: 8) {
+        KanbanColumn("To Do", "6", "blue") {
+          Stack(gap: 8, padding: 12) {
+            TaskCard("Design onboarding flow", "SC", "High", "Due Feb 28", "red")
+            TaskCard("Write API documentation", "MW", "Medium", "Due Mar 3", "warning")
+            TaskCard("Update color tokens", "PN", "Low", "Due Mar 7", "green")
+            TaskCard("Audit accessibility issues", "AR", "High", "Due Mar 1", "red")
+          }
+        }
+      }
+
+      Stack(gap: 8) {
+        KanbanColumn("In Progress", "4", "warning") {
+          Stack(gap: 8, padding: 12) {
+            TaskCard("Rebuild navigation component", "MW", "High", "Due Feb 26", "red")
+            TaskCard("User research synthesis", "PN", "Medium", "Due Feb 27", "warning")
+            TaskCard("Payment integration", "AR", "High", "Due Feb 25", "red")
+          }
+        }
+      }
+
+      Stack(gap: 8) {
+        KanbanColumn("Done", "7", "green") {
+          Stack(gap: 8, padding: 12) {
+            TaskCard("Auth flow redesign", "PN", "High", "Completed Feb 20", "green")
+            TaskCard("Export to CSV feature", "JK", "Medium", "Completed Feb 19", "green")
+            TaskCard("Dark mode support", "SC", "Low", "Completed Feb 18", "green")
+          }
+        }
+      }
+    }
+  }
+}

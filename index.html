@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmosphere Preview</title>
+  <link rel="stylesheet" href="/src/preview/preview.css">
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <h1>Atmosphere</h1>
+      <div id="toolbar-actions">
+        <button id="preview-toggle" class="toolbar-btn" title="Toggle preview mode (clickable prototype)">Preview</button>
+        <button id="style-toggle" class="toolbar-btn" title="Toggle sketch/clean style">Sketch</button>
+        <button id="export-btn" class="toolbar-btn" title="Export preview as PNG">Export PNG</button>
+        <label for="file-input" class="toolbar-btn" title="Open .atmos file">Open</label>
+        <input type="file" id="file-input" accept=".atmos" hidden>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <aside id="editor-panel">
+        <div id="editor-header">
+          <span>.atmos source</span>
+        </div>
+        <textarea
+          id="source-input"
+          spellcheck="false"
+          placeholder="Paste .atmos source here..."
+        ></textarea>
+      </aside>
+
+      <section id="preview-panel">
+        <div id="preview-header">
+          <span>Preview</span>
+          <div id="page-tabs"></div>
+        </div>
+        <div id="preview-container">
+          <div id="preview-content"></div>
+          <div id="error-overlay" hidden>
+            <pre id="error-message"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

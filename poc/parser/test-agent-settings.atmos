@@ -1,0 +1,113 @@
+Define NavItem(label, icon, isActive) {
+  Link $label (icon: $icon, active: $isActive)
+}
+
+Define FormField(label, placeholder) {
+  Stack(gap: 6) {
+    Text $label (size: sm, weight: bold)
+    Input(placeholder: $placeholder, type: text, width: fill)
+  }
+}
+
+Define SectionHeading(title, subtitle) {
+  Stack(gap: 4, paddingBottom: 16) {
+    Heading $title (level: 4)
+    Text $subtitle (size: sm, color: muted)
+    Divider
+  }
+}
+
+Page "Account Settings" (frame: browser) {
+  Stack(gap: 0) {
+    Navbar {
+      Row(gap: 16, align: center, padding: 16) {
+        Icon "box" (size: 22)
+        Text "Acme Corp" (weight: bold, size: lg)
+        Spacer(width: fill)
+        Row(gap: 12, align: center) {
+          IconButton "bell" (variant: ghost, size: md)
+          IconButton "help-circle" (variant: ghost, size: md)
+          Avatar(size: 36, name: "JD")
+        }
+      }
+    }
+
+    Row(gap: 0) {
+      Sidebar(width: 240) {
+        Stack(gap: 4, padding: 16) {
+          Text "Account" (size: sm, weight: bold, color: muted)
+          Spacer(height: 4)
+          NavItem("Profile", "user", true)
+          NavItem("Security", "shield", false)
+          NavItem("Billing", "credit-card", false)
+          NavItem("Notifications", "bell", false)
+          Spacer(height: 16)
+          Text "Workspace" (size: sm, weight: bold, color: muted)
+          Spacer(height: 4)
+          NavItem("Members", "users", false)
+          NavItem("Integrations", "plug", false)
+          NavItem("API Keys", "key", false)
+          NavItem("Audit Log", "list", false)
+          Spacer(height: fill)
+          Divider
+          Spacer(height: 12)
+          NavItem("Documentation", "book", false)
+          NavItem("Sign Out", "log-out", false)
+        }
+      }
+
+      Stack(gap: 32, padding: 40, maxWidth: 720) {
+        SectionHeading("Public Profile", "This information will be displayed on your public profile page.")
+
+        Row(gap: 32) {
+          Stack(gap: 16, width: fill) {
+            FormField("First Name", "Jane")
+            FormField("Last Name", "Doe")
+            Stack(gap: 6) {
+              Text "Email Address" (size: sm, weight: bold)
+              Input(placeholder: "jane.doe@example.com", type: email, width: fill)
+              Text "Used for login and notifications." (size: sm, color: muted)
+            }
+            Stack(gap: 6) {
+              Text "Bio" (size: sm, weight: bold)
+              Textarea(rows: 4, placeholder: "Tell us a little about yourself...")
+              Text "Brief description for your profile. Max 200 characters." (size: sm, color: muted)
+            }
+            Stack(gap: 6) {
+              Text "Timezone" (size: sm, weight: bold)
+              Select "Select timezone" (options: ["Pacific Time", "Eastern Time", "London", "Berlin", "Mumbai", "Singapore", "Tokyo"], width: fill)
+            }
+          }
+
+          Stack(gap: 12, align: center) {
+            Avatar(size: 96, name: "JD")
+            Stack(gap: 8, align: center) {
+              Button "Upload Photo" (variant: outlined, size: sm)
+              Button "Remove" (variant: ghost, size: sm)
+            }
+            Text "JPG, PNG or GIF. Max 2MB." (size: sm, color: muted, align: center)
+          }
+        }
+
+        Divider
+
+        SectionHeading("Preferences", "Customize your experience and display settings.")
+
+        Stack(gap: 12) {
+          Toggle "Show my profile to other workspace members" (on: true)
+          Toggle "Allow others to mention me in comments" (on: true)
+          Toggle "Show my online status" (on: false)
+        }
+
+        Divider
+
+        Row(gap: 12, align: center) {
+          Button "Save Changes" (variant: primary, size: md)
+          Button "Cancel" (variant: outlined, size: md)
+          Spacer(width: fill)
+          Text "Last saved 2 hours ago" (size: sm, color: muted)
+        }
+      }
+    }
+  }
+}

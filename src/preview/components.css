@@ -1,0 +1,704 @@
+/* ── Component CSS Library ─────────────────────────────
+   Styles for all .atmos DSL component types.
+   Each component renders as HTML elements with these CSS classes.
+   Uses design tokens from preview.css (--bg, --panel, etc.)
+*/
+
+/* ── Layout Components ────────────────────────── */
+
+.atmos-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.atmos-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.atmos-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.atmos-grid {
+  display: grid;
+}
+
+.atmos-spacer {
+  flex-shrink: 0;
+}
+
+.atmos-spacer--fill {
+  flex: 1;
+}
+
+.atmos-divider {
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* ── Typography ───────────────────────────────── */
+
+.atmos-heading {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.atmos-heading--1 { font-size: 28px; }
+.atmos-heading--2 { font-size: 22px; }
+.atmos-heading--3 { font-size: 18px; font-weight: 600; }
+.atmos-heading--4 { font-size: 15px; font-weight: 600; }
+
+.atmos-text {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.atmos-text--xs { font-size: 11px; }
+.atmos-text--sm { font-size: 12px; }
+.atmos-text--md { font-size: 14px; }
+.atmos-text--lg { font-size: 16px; }
+.atmos-text--xl { font-size: 20px; }
+
+.atmos-text--bold { font-weight: 700; }
+.atmos-text--semibold { font-weight: 600; }
+
+.atmos-text--muted { color: var(--text-muted); }
+.atmos-text--secondary { color: var(--text-secondary); }
+.atmos-text--success { color: var(--success); }
+.atmos-text--warning { color: var(--warning); }
+.atmos-text--danger { color: var(--danger); }
+.atmos-text--accent { color: var(--accent); }
+
+.atmos-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.atmos-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Button ───────────────────────────────────── */
+
+.atmos-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.atmos-button--secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.atmos-button--outlined {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.atmos-button--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.atmos-button--danger {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+
+.atmos-button--sm { padding: 4px 10px; font-size: 12px; }
+.atmos-button--lg { padding: 12px 24px; font-size: 16px; }
+.atmos-button--fill { width: 100%; }
+
+/* ── IconButton ───────────────────────────────── */
+
+.atmos-icon-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.atmos-icon-button--primary {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.atmos-icon-button--ghost {
+  border-color: transparent;
+}
+
+/* ── Input ────────────────────────────────────── */
+
+.atmos-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.atmos-input-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.atmos-input {
+  padding: 10px 12px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.atmos-textarea {
+  padding: 10px 12px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  min-height: 72px;
+  resize: none;
+}
+
+.atmos-select {
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  appearance: none;
+}
+
+/* ── Toggle / Checkbox / Radio ────────────────── */
+
+.atmos-toggle {
+  width: 40px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 11px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.atmos-toggle--on {
+  background: var(--accent);
+}
+
+.atmos-toggle::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+}
+
+.atmos-toggle--on::after {
+  left: 21px;
+}
+
+.atmos-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.atmos-checkbox::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.atmos-checkbox--checked::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.atmos-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.atmos-radio::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.atmos-radio--selected::before {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 4px, transparent 4px);
+}
+
+/* ── Card ─────────────────────────────────────── */
+
+.atmos-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 1px 1px 0 var(--border), -0.5px 0.5px 0 var(--border);
+}
+
+.atmos-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+/* ── Modal ────────────────────────────────────── */
+
+.atmos-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.atmos-modal {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 400px;
+  max-width: 90%;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Navigation ───────────────────────────────── */
+
+.atmos-navbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.atmos-sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+
+.atmos-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.atmos-sidebar-link--active {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.atmos-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.atmos-tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.atmos-tab--active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.atmos-tabbar {
+  display: flex;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  padding: 8px 0 4px;
+}
+
+.atmos-tabbar-item {
+  flex: 1;
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 4px;
+}
+
+.atmos-tabbar-item--active {
+  color: var(--accent);
+}
+
+.atmos-tabbar-item::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  opacity: 0.3;
+  border-radius: 4px;
+  margin: 0 auto 4px;
+}
+
+.atmos-breadcrumbs {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* ── Data Display ─────────────────────────────── */
+
+.atmos-avatar {
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-family: var(--font-clean);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.atmos-avatar--sm { width: 24px; height: 24px; font-size: 10px; }
+.atmos-avatar--md { width: 32px; height: 32px; }
+.atmos-avatar--lg { width: 40px; height: 40px; font-size: 14px; }
+.atmos-avatar--xl { width: 80px; height: 80px; font-size: 24px; }
+
+.atmos-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-clean);
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.atmos-badge--success { background: rgba(105,219,124,0.2); color: var(--success); }
+.atmos-badge--warning { background: rgba(255,212,59,0.2); color: var(--warning); }
+.atmos-badge--danger { background: rgba(255,107,107,0.2); color: var(--danger); }
+
+.atmos-icon {
+  width: 20px;
+  height: 20px;
+  background: var(--text-muted);
+  border-radius: 4px;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.atmos-icon--sm { width: 16px; height: 16px; }
+.atmos-icon--lg { width: 32px; height: 32px; }
+.atmos-icon--xl { width: 48px; height: 48px; border-radius: 8px; }
+
+.atmos-progress {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.atmos-progress__bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.atmos-image {
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: var(--font-clean);
+  min-height: 60px;
+}
+
+.atmos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.atmos-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.atmos-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(51, 51, 90, 0.3);
+  color: var(--text-muted);
+}
+
+/* ── Device Frames ────────────────────────────── */
+
+.atmos-frame-phone {
+  width: 390px;
+  min-height: 844px;
+  border: 2px solid var(--border);
+  border-radius: 40px;
+  background: var(--bg);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.atmos-frame-phone::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 24px;
+  background: #0E0E1A;
+  border-radius: 12px;
+  z-index: 10;
+}
+
+.atmos-frame-phone > .atmos-frame-content {
+  padding-top: 40px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.atmos-frame-browser {
+  width: 1100px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.atmos-frame-browser::before {
+  content: '';
+  display: block;
+  height: 36px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  background-image: radial-gradient(circle, #FF5F56 5px, transparent 5px),
+                    radial-gradient(circle, #FFBD2E 5px, transparent 5px),
+                    radial-gradient(circle, #27C93F 5px, transparent 5px);
+  background-size: 12px 12px, 12px 12px, 12px 12px;
+  background-position: 14px center, 32px center, 50px center;
+  background-repeat: no-repeat;
+}
+
+.atmos-frame-tablet {
+  width: 820px;
+  min-height: 1180px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Utility: fill ────────────────────────────── */
+
+.atmos-fill {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Preview Mode (Prototyping) ──────────────── */
+
+.preview-mode [data-navigate-to] {
+  cursor: pointer;
+  transition: outline 0.1s, outline-offset 0.1s;
+}
+
+.preview-mode [data-navigate-to]:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Sketch Mode Overrides ───────────────────── */
+
+.sketch-mode {
+  font-family: var(--font-sketch);
+}
+
+.sketch-mode .atmos-heading,
+.sketch-mode .atmos-text,
+.sketch-mode .atmos-link,
+.sketch-mode .atmos-button,
+.sketch-mode .atmos-input,
+.sketch-mode .atmos-textarea,
+.sketch-mode .atmos-select,
+.sketch-mode .atmos-checkbox,
+.sketch-mode .atmos-radio,
+.sketch-mode .atmos-sidebar-link,
+.sketch-mode .atmos-tab,
+.sketch-mode .atmos-tabbar-item,
+.sketch-mode .atmos-breadcrumbs,
+.sketch-mode .atmos-badge,
+.sketch-mode .atmos-card-title,
+.sketch-mode .atmos-input-label,
+.sketch-mode .atmos-table {
+  font-family: var(--font-sketch);
+}
+
+.sketch-mode .atmos-card {
+  border-radius: 4px;
+  border-style: solid;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--border);
+  transform: rotate(-0.3deg);
+}
+
+.sketch-mode .atmos-button {
+  border-radius: 4px;
+  border-width: 2px;
+  transform: rotate(0.4deg);
+}
+
+.sketch-mode .atmos-input,
+.sketch-mode .atmos-textarea,
+.sketch-mode .atmos-select {
+  border-radius: 3px;
+  border-width: 2px;
+  border-style: solid;
+}
+
+.sketch-mode .atmos-toggle {
+  border-radius: 8px;
+  border: 2px solid var(--border);
+}
+
+.sketch-mode .atmos-checkbox::before {
+  border-radius: 2px;
+  border-width: 2px;
+}
+
+.sketch-mode .atmos-radio::before {
+  border-width: 2px;
+}
+
+.sketch-mode .atmos-modal {
+  border-radius: 6px;
+  border-width: 2px;
+  transform: rotate(0.2deg);
+}
+
+.sketch-mode .atmos-badge {
+  border-radius: 4px;
+}
+
+.sketch-mode .atmos-avatar {
+  font-family: var(--font-sketch);
+}
+
+.sketch-mode .atmos-icon {
+  border-radius: 2px;
+}
+
+.sketch-mode .atmos-image {
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 4px;
+  font-family: var(--font-sketch);
+}
+
+.sketch-mode .atmos-frame-phone {
+  border-radius: 20px;
+  border-width: 3px;
+}
+
+.sketch-mode .atmos-frame-browser {
+  border-radius: 6px;
+  border-width: 3px;
+}
+
+.sketch-mode .atmos-frame-tablet {
+  border-radius: 10px;
+  border-width: 3px;
+}
+
+.sketch-mode .atmos-navbar,
+.sketch-mode .atmos-sidebar {
+  border-width: 2px;
+}
+
+.sketch-mode .atmos-tabs {
+  border-bottom-width: 2px;
+}
+
+.sketch-mode .atmos-tab--active {
+  border-bottom-width: 3px;
+}
+
+.sketch-mode .atmos-divider {
+  height: 2px;
+}
+
+.sketch-mode .atmos-progress {
+  border-radius: 2px;
+  border: 2px solid var(--border);
+}

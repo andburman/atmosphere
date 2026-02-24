@@ -1,0 +1,162 @@
+// E-commerce product page — images, pricing, reviews, related products
+// Tests: Grid layout, Badge, Image, mixed content, complex nesting, Rating
+
+Page "Product Detail" (frame: browser) {
+  Stack(gap: 0) {
+
+    // Top nav
+    Navbar {
+      Row(padding: 16, align: center, gap: 24) {
+        Heading "ShopCo" (level: 4)
+        Row(gap: 16) {
+          Link "Home"
+          Link "Categories"
+          Link "Deals"
+          Link "About"
+        }
+        Spacer(width: fill)
+        Input(placeholder: "Search products...", type: search, width: 280)
+        IconButton "heart" (variant: ghost)
+        IconButton "shopping-cart" (variant: ghost)
+        Avatar(size: 32, name: "JD")
+      }
+    }
+
+    // Breadcrumbs
+    Stack(padding: 24, paddingBottom: 0) {
+      Breadcrumbs(items: ["Home", "Electronics", "Headphones", "ProMax X1"])
+    }
+
+    // Product section
+    Stack(padding: 24, gap: 32) {
+
+      Row(gap: 32) {
+        // Product images
+        Stack(width: "50%", gap: 12) {
+          Image(width: fill, height: 400, alt: "Product main image")
+          Row(gap: 8) {
+            Image(width: 80, height: 80, alt: "Thumbnail 1")
+            Image(width: 80, height: 80, alt: "Thumbnail 2")
+            Image(width: 80, height: 80, alt: "Thumbnail 3")
+            Image(width: 80, height: 80, alt: "Thumbnail 4")
+          }
+        }
+
+        // Product info
+        Stack(width: "50%", gap: 16) {
+          Row(gap: 8) {
+            Badge "New" (color: green)
+            Badge "Best Seller" (color: blue)
+          }
+          Heading "ProMax X1 Wireless Headphones" (level: 2)
+          Row(gap: 8, align: center) {
+            Text "★★★★☆" (size: lg)
+            Text "4.2" (weight: bold)
+            Text "(2,847 reviews)" (color: muted)
+          }
+          Heading "$299.99" (level: 3)
+          Text "or 4 interest-free payments of $75.00" (size: sm, color: muted)
+
+          Divider
+
+          // Options
+          Stack(gap: 12) {
+            Text "Color" (weight: bold)
+            Row(gap: 8) {
+              Button("Black", secondary, size: sm)
+              Button("Silver", outlined, size: sm)
+              Button("Navy", outlined, size: sm)
+            }
+          }
+
+          Stack(gap: 12) {
+            Text "Warranty" (weight: bold)
+            Row(gap: 8) {
+              Radio "1 Year (included)" (selected: true)
+              Radio "3 Year (+$49)"
+            }
+          }
+
+          Divider
+
+          Row(gap: 12) {
+            Select("Qty", options: ["1", "2", "3", "4", "5"], width: 80)
+            Button("Add to Cart", primary, size: lg, width: fill)
+          }
+          Button("Buy Now", secondary, width: fill)
+
+          // Features
+          Stack(gap: 8) {
+            Row(gap: 8) {
+              Icon "truck" (size: 16)
+              Text "Free shipping on orders over $50" (size: sm)
+            }
+            Row(gap: 8) {
+              Icon "refresh-cw" (size: 16)
+              Text "30-day return policy" (size: sm)
+            }
+            Row(gap: 8) {
+              Icon "shield" (size: 16)
+              Text "2-year manufacturer warranty" (size: sm)
+            }
+          }
+        }
+      }
+
+      // Product details tabs
+      Tabs(items: ["Description", "Specifications", "Reviews (2,847)"], active: 0) {
+        Stack(gap: 16) {
+          Text "The ProMax X1 delivers premium sound quality with active noise cancellation." (size: md)
+          Text "Features 40-hour battery life, Bluetooth 5.3, and ultra-comfortable memory foam ear cups." (size: md)
+        }
+      }
+
+      // Related products
+      Stack(gap: 16) {
+        Heading "Related Products" (level: 3)
+        Grid(cols: 4, gap: 16) {
+          Card(padding: 0) {
+            Stack(gap: 8) {
+              Image(width: fill, height: 180, alt: "Related product 1")
+              Stack(padding: 12, gap: 4) {
+                Text "SoundWave Pro" (weight: bold)
+                Text "$199.99" (size: lg)
+                Text "★★★★☆ (1,203)" (size: sm, color: muted)
+              }
+            }
+          }
+          Card(padding: 0) {
+            Stack(gap: 8) {
+              Image(width: fill, height: 180, alt: "Related product 2")
+              Stack(padding: 12, gap: 4) {
+                Text "BassKing Elite" (weight: bold)
+                Text "$249.99" (size: lg)
+                Text "★★★★★ (892)" (size: sm, color: muted)
+              }
+            }
+          }
+          Card(padding: 0) {
+            Stack(gap: 8) {
+              Image(width: fill, height: 180, alt: "Related product 3")
+              Stack(padding: 12, gap: 4) {
+                Text "QuietZone ANC" (weight: bold)
+                Text "$179.99" (size: lg)
+                Text "★★★☆☆ (567)" (size: sm, color: muted)
+              }
+            }
+          }
+          Card(padding: 0) {
+            Stack(gap: 8) {
+              Image(width: fill, height: 180, alt: "Related product 4")
+              Stack(padding: 12, gap: 4) {
+                Text "FlexBuds Air" (weight: bold)
+                Text "$129.99" (size: lg)
+                Text "★★★★☆ (2,104)" (size: sm, color: muted)
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

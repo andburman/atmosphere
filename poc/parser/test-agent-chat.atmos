@@ -1,0 +1,51 @@
+Define ConversationItem(name, preview, time, initials) {
+  Row(gap: 12, align: center, padding: 12) {
+    Avatar(size: 48, name: $initials)
+    Stack(gap: 2) {
+      Row(gap: 0, align: center) {
+        Text $name (weight: bold, size: md)
+        Spacer(width: fill)
+        Text $time (size: sm, color: muted)
+      }
+      Text $preview (size: sm, color: secondary)
+    }
+  }
+}
+
+Page "Messages" (frame: phone) {
+  Stack(gap: 0) {
+    Navbar {
+      Row(gap: 8, align: center, padding: 16) {
+        Text "Messages" (size: lg, weight: bold)
+        Spacer(width: fill)
+        IconButton "edit" (variant: ghost, size: md)
+      }
+    }
+
+    Stack(gap: 0, padding: 12, paddingBottom: 4) {
+      Input(placeholder: "Search conversations", type: search, width: fill)
+    }
+
+    Stack(gap: 0) {
+      ConversationItem("Sarah Chen", "Sounds good, see you tomorrow!", "2m", "SC")
+      Divider
+      ConversationItem("Design Team", "Jake: Can you review the mockups?", "14m", "DT")
+      Divider
+      ConversationItem("Marcus Webb", "The PR is ready for review", "1h", "MW")
+      Divider
+      ConversationItem("Priya Nair", "Thanks for the help earlier!", "3h", "PN")
+      Divider
+      ConversationItem("Alex Rivera", "Did you see the latest update?", "Yesterday", "AR")
+      Divider
+      ConversationItem("Jordan Kim", "Let me know what you think", "Yesterday", "JK")
+      Divider
+      ConversationItem("Taylor Brooks", "Meeting moved to 3pm", "Mon", "TB")
+      Divider
+      ConversationItem("Sam Okafor", "Invoice attached", "Sun", "SO")
+    }
+
+    Spacer(height: fill)
+
+    TabBar(items: ["Messages", "Calls", "Contacts", "Settings"], active: 0)
+  }
+}

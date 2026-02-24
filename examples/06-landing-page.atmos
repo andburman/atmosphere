@@ -1,0 +1,283 @@
+// SaaS landing page — hero, features grid, pricing, testimonials, footer
+// Tests: full-width sections, Grid, Center, complex content hierarchy, no sidebar
+
+Page "Landing" (frame: browser) {
+  Stack(gap: 0) {
+
+    // Navigation
+    Navbar {
+      Row(padding: 20, paddingLeft: 40, paddingRight: 40, align: center, gap: 32) {
+        Heading "Launchpad" (level: 4)
+        Row(gap: 24) {
+          Link "Features"
+          Link "Pricing"
+          Link "Docs"
+          Link "Blog"
+        }
+        Spacer(width: fill)
+        Button("Sign In", ghost)
+        Button("Get Started", primary)
+      }
+    }
+
+    // Hero section
+    Center(padding: 80) {
+      Stack(gap: 24, align: center, maxWidth: 640) {
+        Badge "Now in Public Beta" (color: blue)
+        Heading "Ship your product faster with Launchpad" (level: 1, align: center)
+        Text "The all-in-one platform for building, deploying, and scaling modern web applications. From prototype to production in minutes." (size: lg, color: muted, align: center)
+        Row(gap: 12) {
+          Button("Start for Free", primary, size: lg)
+          Button("Watch Demo", outlined, size: lg)
+        }
+        Text "No credit card required. Free for up to 3 projects." (size: sm, color: muted)
+      }
+    }
+
+    // Social proof
+    Stack(padding: 40, paddingTop: 0) {
+      Center {
+        Row(gap: 48, align: center) {
+          Text "Trusted by teams at" (color: muted)
+          Text "Stripe" (weight: bold, color: muted)
+          Text "Vercel" (weight: bold, color: muted)
+          Text "Linear" (weight: bold, color: muted)
+          Text "Notion" (weight: bold, color: muted)
+          Text "Figma" (weight: bold, color: muted)
+        }
+      }
+    }
+
+    // Screenshot
+    Center(padding: 40) {
+      Image(width: 960, height: 540, alt: "Product screenshot")
+    }
+
+    // Features
+    Stack(padding: 80, gap: 48) {
+      Center {
+        Stack(gap: 8, align: center, maxWidth: 480) {
+          Text "FEATURES" (size: sm, weight: bold, color: accent)
+          Heading "Everything you need to build" (level: 2, align: center)
+          Text "Powerful tools that work together seamlessly." (color: muted, align: center)
+        }
+      }
+
+      Grid(cols: 3, gap: 24) {
+        Card(padding: 24) {
+          Stack(gap: 12) {
+            Icon "zap" (size: 32)
+            Heading "Lightning Fast" (level: 4)
+            Text "Deploy in under 10 seconds with our optimized build pipeline and global edge network." (size: sm, color: muted)
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 12) {
+            Icon "shield" (size: 32)
+            Heading "Secure by Default" (level: 4)
+            Text "Enterprise-grade security with automatic SSL, DDoS protection, and SOC2 compliance." (size: sm, color: muted)
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 12) {
+            Icon "users" (size: 32)
+            Heading "Team Collaboration" (level: 4)
+            Text "Real-time collaboration with role-based access, preview deployments, and review workflows." (size: sm, color: muted)
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 12) {
+            Icon "git-branch" (size: 32)
+            Heading "Git Integration" (level: 4)
+            Text "Push to deploy from GitHub, GitLab, or Bitbucket. Automatic preview branches." (size: sm, color: muted)
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 12) {
+            Icon "bar-chart" (size: 32)
+            Heading "Analytics Built In" (level: 4)
+            Text "Real-time performance monitoring, error tracking, and user analytics — no extra tools needed." (size: sm, color: muted)
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 12) {
+            Icon "puzzle" (size: 32)
+            Heading "Plugin Ecosystem" (level: 4)
+            Text "Extend with 200+ plugins for databases, auth, payments, email, and more." (size: sm, color: muted)
+          }
+        }
+      }
+    }
+
+    // Pricing
+    Stack(padding: 80, gap: 48) {
+      Center {
+        Stack(gap: 8, align: center, maxWidth: 480) {
+          Text "PRICING" (size: sm, weight: bold, color: accent)
+          Heading "Simple, transparent pricing" (level: 2, align: center)
+          Text "No surprises. Start free, scale as you grow." (color: muted, align: center)
+        }
+      }
+
+      Center {
+        Row(gap: 24) {
+          // Free tier
+          Card(padding: 32, width: 300) {
+            Stack(gap: 16, align: center) {
+              Text "Free" (weight: bold, size: lg)
+              Heading "$0" (level: 2)
+              Text "per month" (size: sm, color: muted)
+              Divider
+              Stack(gap: 8, align: start) {
+                Text "✓ 3 projects" (size: sm)
+                Text "✓ 1 GB storage" (size: sm)
+                Text "✓ Community support" (size: sm)
+                Text "✓ Basic analytics" (size: sm)
+              }
+              Spacer(height: 8)
+              Button("Get Started", outlined, width: fill)
+            }
+          }
+
+          // Pro tier
+          Card(padding: 32, width: 300) {
+            Stack(gap: 16, align: center) {
+              Badge "Most Popular" (color: blue)
+              Text "Pro" (weight: bold, size: lg)
+              Heading "$29" (level: 2)
+              Text "per month" (size: sm, color: muted)
+              Divider
+              Stack(gap: 8, align: start) {
+                Text "✓ Unlimited projects" (size: sm)
+                Text "✓ 100 GB storage" (size: sm)
+                Text "✓ Priority support" (size: sm)
+                Text "✓ Advanced analytics" (size: sm)
+                Text "✓ Custom domains" (size: sm)
+                Text "✓ Team collaboration" (size: sm)
+              }
+              Spacer(height: 8)
+              Button("Start Free Trial", primary, width: fill)
+            }
+          }
+
+          // Enterprise tier
+          Card(padding: 32, width: 300) {
+            Stack(gap: 16, align: center) {
+              Text "Enterprise" (weight: bold, size: lg)
+              Heading "Custom" (level: 2)
+              Text "contact us" (size: sm, color: muted)
+              Divider
+              Stack(gap: 8, align: start) {
+                Text "✓ Everything in Pro" (size: sm)
+                Text "✓ Unlimited storage" (size: sm)
+                Text "✓ Dedicated support" (size: sm)
+                Text "✓ SSO / SAML" (size: sm)
+                Text "✓ SLA guarantee" (size: sm)
+                Text "✓ Custom contracts" (size: sm)
+              }
+              Spacer(height: 8)
+              Button("Contact Sales", outlined, width: fill)
+            }
+          }
+        }
+      }
+    }
+
+    // Testimonials
+    Stack(padding: 80, gap: 48) {
+      Center {
+        Heading "Loved by developers" (level: 2)
+      }
+      Grid(cols: 3, gap: 24) {
+        Card(padding: 24) {
+          Stack(gap: 16) {
+            Text "\"Launchpad cut our deploy time from 15 minutes to 8 seconds. Our team ships 3x faster now.\"" (size: sm)
+            Row(gap: 12, align: center) {
+              Avatar(size: 36, name: "AK")
+              Stack(gap: 2) {
+                Text "Alex Kim" (weight: bold, size: sm)
+                Text "CTO at Startupify" (size: xs, color: muted)
+              }
+            }
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 16) {
+            Text "\"The DX is incredible. Preview deployments for every PR changed how our team reviews code.\"" (size: sm)
+            Row(gap: 12, align: center) {
+              Avatar(size: 36, name: "MR")
+              Stack(gap: 2) {
+                Text "Maya Rodriguez" (weight: bold, size: sm)
+                Text "Lead Dev at Scale.io" (size: xs, color: muted)
+              }
+            }
+          }
+        }
+        Card(padding: 24) {
+          Stack(gap: 16) {
+            Text "\"We migrated 50+ microservices and haven't looked back. The monitoring alone is worth it.\"" (size: sm)
+            Row(gap: 12, align: center) {
+              Avatar(size: 36, name: "JP")
+              Stack(gap: 2) {
+                Text "James Park" (weight: bold, size: sm)
+                Text "VP Eng at CloudBase" (size: xs, color: muted)
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // CTA
+    Center(padding: 80) {
+      Stack(gap: 24, align: center, maxWidth: 480) {
+        Heading "Ready to launch?" (level: 2, align: center)
+        Text "Start building for free today. No credit card required." (color: muted, align: center)
+        Button("Get Started for Free", primary, size: lg)
+      }
+    }
+
+    // Footer
+    Divider
+    Stack(padding: 40, paddingLeft: 80, paddingRight: 80) {
+      Row(gap: 80) {
+        Stack(gap: 8, width: fill) {
+          Heading "Launchpad" (level: 4)
+          Text "The modern deployment platform." (size: sm, color: muted)
+        }
+        Stack(gap: 8) {
+          Text "Product" (weight: bold, size: sm)
+          Link "Features" (size: sm)
+          Link "Pricing" (size: sm)
+          Link "Changelog" (size: sm)
+          Link "Docs" (size: sm)
+        }
+        Stack(gap: 8) {
+          Text "Company" (weight: bold, size: sm)
+          Link "About" (size: sm)
+          Link "Blog" (size: sm)
+          Link "Careers" (size: sm)
+          Link "Contact" (size: sm)
+        }
+        Stack(gap: 8) {
+          Text "Legal" (weight: bold, size: sm)
+          Link "Privacy" (size: sm)
+          Link "Terms" (size: sm)
+          Link "Security" (size: sm)
+        }
+      }
+      Spacer(height: 24)
+      Divider
+      Spacer(height: 16)
+      Row(align: center) {
+        Text "© 2026 Launchpad Inc. All rights reserved." (size: sm, color: muted)
+        Spacer(width: fill)
+        Row(gap: 16) {
+          Icon "twitter" (size: 16)
+          Icon "github" (size: 16)
+          Icon "linkedin" (size: 16)
+        }
+      }
+    }
+  }
+}
